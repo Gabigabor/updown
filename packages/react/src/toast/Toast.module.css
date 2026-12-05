@@ -5,7 +5,7 @@
  * action and close are the inverse text Button and Icon Button, which bring their own styles.
  */
 
-/* The region: fixed at the bottom end of the screen; toasts stack upwards. */
+/* The region: fixed at the bottom end of the screen; the newest toast on top. */
 .region {
   position: fixed;
   inset-block-end: var(--ingrid-feedback-padding);

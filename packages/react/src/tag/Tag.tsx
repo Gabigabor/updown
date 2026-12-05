@@ -27,7 +27,7 @@ const LABEL_STYLE: Record<TagSize, string> = {
 
 // A Tag lives in a Tag Group, which gives it its size and makes it selectable (selectionMode)
 // and removable (onRemove). React Aria reflects these as data-selected and
-// data-allows-removing, plus data-hovered, data-pressed, data-focus-visible and data-disabled.
+// data-allows-removing (a disabled tag shows no remove button, as it can't be removed), plus data-hovered, data-pressed, data-focus-visible and data-disabled.
 export function Tag({ variant = contract.props.variant.default, icon, children, className, textValue, ...rest }: TagProps) {
   const group = useTagGroupContext();
   const size = group?.size ?? contract.props.size.default;
@@ -42,7 +42,7 @@ export function Tag({ variant = contract.props.variant.default, icon, children, 
       data-size={size}
       data-variant={variant}
     >
-      {({ allowsRemoving }) => (
+      {({ allowsRemoving, isDisabled }) => (
         <>
           <span className={styles.overlay} data-part="state-overlay" aria-hidden="true" />
           {icon != null && (
@@ -53,7 +53,7 @@ export function Tag({ variant = contract.props.variant.default, icon, children, 
           <span className={styles.label} data-part="label">
             {children}
           </span>
-          {allowsRemoving && (
+          {allowsRemoving && !isDisabled && (
             <Button slot="remove" className={styles.remove} aria-label={`${group?.removeLabel ?? 'Remove'}${text ? ` ${text}` : ''}`} data-part="remove">
               <Icon name="close" />
             </Button>

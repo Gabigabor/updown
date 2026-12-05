@@ -128,7 +128,7 @@ export interface ToastRegionProps {
   className?: string;
 }
 
-/** Where toasts appear: the bottom end of the screen, newest at the bottom. Render one per app. */
+/** Where toasts appear: the bottom end of the screen, newest on top. Render one per app. */
 export function ToastRegion({ queue = toastQueue, closeLabel = 'Close', className }: ToastRegionProps) {
   return (
     <AriaToastRegion queue={queue} className={[styles.region, className].filter(Boolean).join(' ')} data-part="region">
